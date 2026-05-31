@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useState, useEffect } from 'react';
 
 function getUserFromCookie() {
   try {
@@ -25,7 +26,12 @@ const adminLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const user = getUserFromCookie();
+  const [user, setUser] = useState<any>(null);
+
+  useEffect(() => {
+    setUser(getUserFromCookie());
+  }, []);
+
   const isAdmin = user?.userRoles?.includes('admin');
 
   const links = isAdmin ? [...publicLinks, ...adminLinks] : publicLinks;

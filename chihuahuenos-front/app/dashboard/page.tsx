@@ -1,14 +1,36 @@
+'use client';
+import { useState, useEffect } from 'react';
 import { Card, CardBody } from '@nextui-org/react';
-import { BiMap, BiReceipt, BiShield } from 'react-icons/bi';
+import { BiMap, BiReceipt, BiShield, BiIdCard } from 'react-icons/bi';
 import Link from 'next/link';
 
-const cards = [
-  { href: '/dashboard/routes', icon: BiMap, title: 'Ver rutas', desc: 'Explora las rutas disponibles y compra tu boleto', color: 'bg-red-50 text-red-600' },
-  { href: '/dashboard/my-tickets', icon: BiReceipt, title: 'Mis boletos', desc: 'Consulta tus boletos comprados', color: 'bg-blue-50 text-blue-600' },
-  { href: '/dashboard/admin', icon: BiShield, title: 'Administrar', desc: 'Crear rutas y viajes (solo admin)', color: 'bg-green-50 text-green-600' },
+function getUserFromCookie() {
+  try {
+    const match = document.cookie.match(/(?:^|;\s*)token=([^;]*)/);
+    if (!match) return null;
+    return JSON.parse(atob(match[1].split('.')[1]));
+  } catch {
+    return null;
+  }
+}
+
+const allCards = [
+  { href: '/dashboard/routes', icon: BiMap, title: 'Ver rutas', desc: 'Explora las rutas disponibles y compra tu boleto', color: 'bg-red-50 text-red-600', adminOnly: false },
+  { href: '/dashboard/my-tickets', icon: BiReceipt, title: 'Mis boletos', desc: 'Consulta tus boletos comprados', color: 'bg-blue-50 text-blue-600', adminOnly: false },
+  { href: '/dashboard/documents', icon: BiIdCard, title: 'Verificación ID', desc: 'Sube tu identificación oficial', color: 'bg-yellow-50 text-yellow-600', adminOnly: false },
+  { href: '/dashboard/admin', icon: BiShield, title: 'Administrar', desc: 'Crear rutas y viajes', color: 'bg-green-50 text-green-600', adminOnly: true },
 ];
 
 export default function DashboardPage() {
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const user = getUserFromCookie();
+    setIsAdmin(user?.userRoles?.includes('admin') ?? false);
+  }, []);
+
+  const cards = allCards.filter((c) => !c.adminOnly || isAdmin);
+
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-800 mb-1">Bienvenido 👋</h1>
