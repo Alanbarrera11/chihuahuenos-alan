@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+.next/
+**/dist/
+
+# Environment files (descomenta si quieres excluirlos)
+# .env
+# **/.env
+
+# Uploads (keep folder, ignore files)
+chihuahuenos-api/uploads/*
+!chihuahuenos-api/uploads/.gitkeep
+
+# TypeScript
+*.tsbuildinfo
+**/tsconfig.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/

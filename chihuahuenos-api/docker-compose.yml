@@ -1,0 +1,16 @@
+version: '3'
+
+services:
+  postgres:
+    image: postgres:14.3
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: chihuahuenos123
+      POSTGRES_DB: chihuahuenos_db
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
